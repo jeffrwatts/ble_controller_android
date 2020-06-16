@@ -1,0 +1,2 @@
+rootProject.name='ble_controller_android'
+include ':app'
