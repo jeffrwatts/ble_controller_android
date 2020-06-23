@@ -15,6 +15,7 @@ class BleScannerViewModel(application: Application) : AndroidViewModel(applicati
     private val blePeripherals : MutableList<BlePeripheral> = ArrayList<BlePeripheral>()
     private val blePeripheralsLiveData: MutableLiveData<List<BlePeripheral>> = MutableLiveData<List<BlePeripheral>>()
     private val bluetoothManager = application.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager
+    private var scanning = false
 
     fun getBluetoothDevices(): LiveData<List<BlePeripheral>> {
         return blePeripheralsLiveData
@@ -22,14 +23,21 @@ class BleScannerViewModel(application: Application) : AndroidViewModel(applicati
 
     fun startScanning() {
         bluetoothManager.adapter.bluetoothLeScanner.startScan(myScanCallback)
+        scanning = true
     }
 
     fun stopScanning() {
         bluetoothManager.adapter.bluetoothLeScanner.stopScan(myScanCallback)
+        scanning = false
+    }
+
+    fun isScanning(): Boolean {
+        return scanning
     }
 
     override fun onCleared() {
         super.onCleared()
+        bluetoothManager.adapter.bluetoothLeScanner.stopScan(myScanCallback)
     }
 
     private fun peripheralDiscovered(result: ScanResult) {
@@ -42,7 +50,7 @@ class BleScannerViewModel(application: Application) : AndroidViewModel(applicati
         }
 
         if (!found) {
-            blePeripherals.add(BlePeripheral(result))
+            blePeripherals.add(BlePeripheral.newInstance(result))
         }
         blePeripheralsLiveData.value = blePeripherals
     }

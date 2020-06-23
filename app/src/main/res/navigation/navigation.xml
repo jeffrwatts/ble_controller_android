@@ -3,11 +3,16 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/navigation"
-    app:startDestination="@id/bleDevicesFragment">
+    app:startDestination="@id/bleScanFragment">
 
     <fragment
-        android:id="@+id/bleDevicesFragment"
-        android:name="com.jeffrwatts.ble_controller_android.BleDevicesFragment"
-        android:label="fragment_ble_devices"
-        tools:layout="@layout/fragment_ble_devices" />
+        android:id="@+id/bleScanFragment"
+        android:name="com.jeffrwatts.ble_controller_android.BleScanFragment"
+        android:label="fragment_ble_scan"
+        tools:layout="@layout/fragment_ble_scan" />
+    <fragment
+        android:id="@+id/blePeripheralFragment"
+        android:name="com.jeffrwatts.ble_controller_android.BlePeripheralFragment"
+        android:label="fragment_ble_peripheral"
+        tools:layout="@layout/fragment_ble_peripheral" />
 </navigation>
