@@ -6,6 +6,8 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.EditText
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
@@ -21,6 +23,17 @@ class BlePeripheralFragment : Fragment() {
     private lateinit var blePeripheral: BlePeripheral
     private lateinit var rootView: View
 
+    val XDefault: Float = 3F
+    val YDefault: Float = 0F
+    val thetaDefault: Float = 0F
+    val vMaxDefault: Float = 0.5F
+    val wMaxDefault: Float = 6.28F
+    val RDefault: Float = 0.10991F
+    val LDefault: Float = 0.47917F
+    val KpDefault: Float = 4.0F
+    val KiDefault: Float = 0.01F
+    val KdDefault: Float = 0.01F
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
@@ -33,6 +46,16 @@ class BlePeripheralFragment : Fragment() {
         savedInstanceState: Bundle?): View? {
         // Inflate the layout for this fragment
         rootView = inflater.inflate(R.layout.fragment_ble_peripheral, container, false)
+
+        val resetButton = rootView.findViewById<Button>(R.id.buttonReset)
+        resetButton.setOnClickListener {
+            resetDefaults()
+        }
+
+        val runButton = rootView.findViewById<Button>(R.id.buttonRun)
+        runButton.setOnClickListener {
+            runGoal()
+        }
         context?.let {context->
             blePeripheral = BlePeripheral.newInstance(context, blePeripheralMacAddress)
             blePeripheral.connect(context, myGattCallback)
@@ -52,10 +75,37 @@ class BlePeripheralFragment : Fragment() {
 
     private fun updateUIServices(update: String, gatt: BluetoothGatt?) {
         rootView.findViewById<TextView>(R.id.servicesState).text = update
+        resetDefaults()
         gatt?.let {
-            val servicesView = rootView.findViewById<RecyclerView>(R.id.services)
-            servicesView.adapter = GattServiceAdapter(it.services)
+            //val servicesView = rootView.findViewById<RecyclerView>(R.id.services)
+            //servicesView.adapter = GattServiceAdapter(it.services)
         }
+    }
+
+    private fun resetDefaults() {
+        rootView.findViewById<EditText>(R.id.editXValue).setText(XDefault.toString())
+        rootView.findViewById<EditText>(R.id.editYValue).setText(YDefault.toString())
+        rootView.findViewById<EditText>(R.id.editThetaValue).setText(thetaDefault.toString())
+        rootView.findViewById<EditText>(R.id.editVMaxValue).setText(vMaxDefault.toString())
+        rootView.findViewById<EditText>(R.id.editWMaxValue).setText(wMaxDefault.toString())
+        rootView.findViewById<EditText>(R.id.editRValue).setText(RDefault.toString())
+        rootView.findViewById<EditText>(R.id.editLValue).setText(LDefault.toString())
+        rootView.findViewById<EditText>(R.id.editKpValue).setText(KpDefault.toString())
+        rootView.findViewById<EditText>(R.id.editKiValue).setText(KiDefault.toString())
+        rootView.findViewById<EditText>(R.id.editKdValue).setText(KdDefault.toString())
+    }
+
+    private fun runGoal() {
+        val x = rootView.findViewById<EditText>(R.id.editXValue).text.toString().toFloat()
+        val y = rootView.findViewById<EditText>(R.id.editYValue).text.toString().toFloat()
+        val theta = rootView.findViewById<EditText>(R.id.editThetaValue).text.toString().toFloat()
+        val vMax = rootView.findViewById<EditText>(R.id.editVMaxValue).text.toString().toFloat()
+        val wMax = rootView.findViewById<EditText>(R.id.editWMaxValue).text.toString().toFloat()
+        val r = rootView.findViewById<EditText>(R.id.editRValue).text.toString().toFloat()
+        val l = rootView.findViewById<EditText>(R.id.editLValue).text.toString().toFloat()
+        val Kp = rootView.findViewById<EditText>(R.id.editKpValue).text.toString().toFloat()
+        val Ki = rootView.findViewById<EditText>(R.id.editKiValue).text.toString().toFloat()
+        val Kd = rootView.findViewById<EditText>(R.id.editKdValue).text.toString().toFloat()
     }
 
     private val myGattCallback = MyGattCallback();
