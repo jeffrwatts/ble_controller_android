@@ -16,10 +16,6 @@ class BlePeripheral (var device: BluetoothDevice) {
     fun name(): String = device.name ?: "unnamed"
     fun address(): String = device.address
 
-    fun connect(context: Context, callback: BluetoothGattCallback) {
-        device.connectGatt(context, false, callback)
-    }
-
     companion object {
         @JvmStatic
         fun newInstance(context: Context, blePeripheralMacAddress: String): BlePeripheral {
