@@ -3,11 +3,11 @@ package com.jeffrwatts.ble_controller_android
 import android.bluetooth.*
 import android.content.Context
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -33,11 +33,9 @@ class BlePeripheralFragment : Fragment() {
     private lateinit var bleGatt: BluetoothGatt
     private lateinit var rootView: View
 
-    val XDefault: Int = 3
+    val XDefault: Int = 4
     val YDefault: Int = 0
-    val thetaDefault: Float = 0F
-    val vMaxDefault: Float = 0.5F
-    val wMaxDefault: Float = 6.28F
+    val vMaxDefault: Float = 0.3F
     val RDefault: Float = 0.10991F
     val LDefault: Float = 0.47917F
     val KpDefault: Float = 4.0F
@@ -107,9 +105,7 @@ class BlePeripheralFragment : Fragment() {
     private fun resetDefaults() {
         rootView.findViewById<EditText>(R.id.editXValue).setText(XDefault.toString())
         rootView.findViewById<EditText>(R.id.editYValue).setText(YDefault.toString())
-        rootView.findViewById<EditText>(R.id.editThetaValue).setText(thetaDefault.toString())
-        rootView.findViewById<EditText>(R.id.editVMaxValue).setText(vMaxDefault.toString())
-        rootView.findViewById<EditText>(R.id.editWMaxValue).setText(wMaxDefault.toString())
+        rootView.findViewById<EditText>(R.id.editVelocityValue).setText(vMaxDefault.toString())
         rootView.findViewById<EditText>(R.id.editRValue).setText(RDefault.toString())
         rootView.findViewById<EditText>(R.id.editLValue).setText(LDefault.toString())
         rootView.findViewById<EditText>(R.id.editKpValue).setText(KpDefault.toString())
@@ -140,22 +136,20 @@ class BlePeripheralFragment : Fragment() {
     }
 
     private fun sendGoal() {
-        val packetSize = 2 + 2*2 + 3*4 + 1
+        val packetSize = 2 + 3*2 + 4 + 1
         val goToGoalBuffer: ByteBuffer = ByteBuffer.allocate(packetSize).order(ByteOrder.LITTLE_ENDIAN)
 
         val x = rootView.findViewById<EditText>(R.id.editXValue).text.toString().toShort()
         val y = rootView.findViewById<EditText>(R.id.editYValue).text.toString().toShort()
-        val theta = rootView.findViewById<EditText>(R.id.editThetaValue).text.toString().toFloat()
-        val vMax = rootView.findViewById<EditText>(R.id.editVMaxValue).text.toString().toFloat()
-        val wMax = rootView.findViewById<EditText>(R.id.editWMaxValue).text.toString().toFloat()
+        val resetPosition = rootView.findViewById<CheckBox>(R.id.resetPosition).isChecked
+        val velocity = rootView.findViewById<EditText>(R.id.editVelocityValue).text.toString().toFloat()
 
         goToGoalBuffer.put(0x21)
         goToGoalBuffer.put(0x47)
         goToGoalBuffer.putShort(x)
         goToGoalBuffer.putShort(y)
-        goToGoalBuffer.putFloat(theta)
-        goToGoalBuffer.putFloat(vMax)
-        goToGoalBuffer.putFloat(wMax)
+        goToGoalBuffer.putShort(if (resetPosition) 1 else 0)
+        goToGoalBuffer.putFloat(velocity)
 
         writeToUART(goToGoalBuffer)
     }

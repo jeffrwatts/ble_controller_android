@@ -51,24 +51,14 @@
         app:layout_constraintTop_toTopOf="@+id/editYValue" />
 
     <TextView
-        android:id="@+id/textThetaLabel"
+        android:id="@+id/textVelocityLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        android:text="Theta"
-        app:layout_constraintBottom_toBottomOf="@+id/editThetaValue"
+        android:text="velocity"
+        app:layout_constraintBottom_toBottomOf="@+id/editVelocityValue"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/editThetaValue" />
-
-    <TextView
-        android:id="@+id/textVMaxLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:text="v max:"
-        app:layout_constraintBottom_toBottomOf="@+id/editVMaxValue"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/editVMaxValue" />
+        app:layout_constraintTop_toTopOf="@+id/editVelocityValue" />
 
     <TextView
         android:id="@+id/textRLabel"
@@ -120,16 +110,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/editKdValue" />
 
-    <TextView
-        android:id="@+id/textWMaxLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:text="w max:"
-        app:layout_constraintBottom_toBottomOf="@+id/editWMaxValue"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/editWMaxValue" />
-
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline"
         android:layout_width="wrap_content"
@@ -158,7 +138,7 @@
         app:layout_constraintTop_toBottomOf="@+id/editXValue" />
 
     <EditText
-        android:id="@+id/editThetaValue"
+        android:id="@+id/editVelocityValue"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
@@ -168,34 +148,14 @@
         app:layout_constraintTop_toBottomOf="@+id/editYValue" />
 
     <EditText
-        android:id="@+id/editVMaxValue"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:ems="10"
-        android:inputType="numberDecimal"
-        app:layout_constraintStart_toStartOf="@+id/guideline"
-        app:layout_constraintTop_toBottomOf="@+id/editThetaValue" />
-
-    <EditText
-        android:id="@+id/editWMaxValue"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:ems="10"
-        android:inputType="numberDecimal"
-        app:layout_constraintStart_toStartOf="@+id/guideline"
-        app:layout_constraintTop_toBottomOf="@+id/editVMaxValue" />
-
-    <EditText
         android:id="@+id/editRValue"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="16dp"
         android:ems="10"
         android:inputType="numberDecimal"
         app:layout_constraintStart_toStartOf="@+id/guideline"
-        app:layout_constraintTop_toBottomOf="@+id/editWMaxValue" />
+        app:layout_constraintTop_toBottomOf="@+id/resetPosition" />
 
     <EditText
         android:id="@+id/editLValue"
@@ -255,7 +215,7 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="8dp"
         android:text="Run"
-        app:layout_constraintBottom_toBottomOf="@+id/editWMaxValue"
+        app:layout_constraintBottom_toBottomOf="@+id/resetPosition"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/editXValue" />
 
@@ -278,5 +238,14 @@
         app:layout_constraintBottom_toBottomOf="@+id/editKdValue"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/editKpValue" />
+
+    <CheckBox
+        android:id="@+id/resetPosition"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Reset Position"
+        app:layout_constraintStart_toStartOf="@+id/guideline"
+        app:layout_constraintTop_toBottomOf="@+id/editVelocityValue" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
