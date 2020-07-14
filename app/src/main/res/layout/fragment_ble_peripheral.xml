@@ -60,56 +60,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/editVelocityValue" />
 
-    <TextView
-        android:id="@+id/textRLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:text="R:"
-        app:layout_constraintBottom_toBottomOf="@+id/editRValue"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/editRValue" />
-
-    <TextView
-        android:id="@+id/textLLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:text="L:"
-        app:layout_constraintBottom_toBottomOf="@+id/editLValue"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/editLValue" />
-
-    <TextView
-        android:id="@+id/textKpLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:text="Kp:"
-        app:layout_constraintBottom_toBottomOf="@+id/editKpValue"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/editKpValue" />
-
-    <TextView
-        android:id="@+id/textKiLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:text="Ki:"
-        app:layout_constraintBottom_toBottomOf="@+id/editKiValue"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/editKiValue" />
-
-    <TextView
-        android:id="@+id/textKdLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:text="Kd:"
-        app:layout_constraintBottom_toBottomOf="@+id/editKdValue"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/editKdValue" />
-
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline"
         android:layout_width="wrap_content"
@@ -147,56 +97,6 @@
         app:layout_constraintStart_toStartOf="@+id/guideline"
         app:layout_constraintTop_toBottomOf="@+id/editYValue" />
 
-    <EditText
-        android:id="@+id/editRValue"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:ems="10"
-        android:inputType="numberDecimal"
-        app:layout_constraintStart_toStartOf="@+id/guideline"
-        app:layout_constraintTop_toBottomOf="@+id/resetPosition" />
-
-    <EditText
-        android:id="@+id/editLValue"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:ems="10"
-        android:inputType="numberDecimal"
-        app:layout_constraintStart_toStartOf="@+id/guideline"
-        app:layout_constraintTop_toBottomOf="@+id/editRValue" />
-
-    <EditText
-        android:id="@+id/editKpValue"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:ems="10"
-        android:inputType="numberDecimal"
-        app:layout_constraintStart_toStartOf="@+id/guideline"
-        app:layout_constraintTop_toBottomOf="@+id/editLValue" />
-
-    <EditText
-        android:id="@+id/editKiValue"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:ems="10"
-        android:inputType="numberDecimal"
-        app:layout_constraintStart_toStartOf="@+id/guideline"
-        app:layout_constraintTop_toBottomOf="@+id/editKpValue" />
-
-    <EditText
-        android:id="@+id/editKdValue"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:ems="10"
-        android:inputType="numberDecimal"
-        app:layout_constraintStart_toStartOf="@+id/guideline"
-        app:layout_constraintTop_toBottomOf="@+id/editKiValue" />
-
     <Button
         android:id="@+id/buttonReset"
         android:layout_width="wrap_content"
@@ -215,29 +115,9 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="8dp"
         android:text="Run"
-        app:layout_constraintBottom_toBottomOf="@+id/resetPosition"
+        app:layout_constraintBottom_toBottomOf="@+id/enableAvoidObstacle"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/editXValue" />
-
-    <Button
-        android:id="@+id/buttonSetPhys"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
-        android:text="Set Phys"
-        app:layout_constraintBottom_toBottomOf="@+id/editLValue"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/editRValue" />
-
-    <Button
-        android:id="@+id/buttonSetPID"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
-        android:text="Set PID"
-        app:layout_constraintBottom_toBottomOf="@+id/editKdValue"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/editKpValue" />
 
     <CheckBox
         android:id="@+id/resetPosition"
@@ -247,5 +127,14 @@
         android:text="Reset Position"
         app:layout_constraintStart_toStartOf="@+id/guideline"
         app:layout_constraintTop_toBottomOf="@+id/editVelocityValue" />
+
+    <CheckBox
+        android:id="@+id/enableAvoidObstacle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Avoid Obstacles"
+        app:layout_constraintStart_toStartOf="@+id/guideline"
+        app:layout_constraintTop_toBottomOf="@+id/resetPosition" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -36,11 +36,8 @@ class BlePeripheralFragment : Fragment() {
     val XDefault: Int = 4
     val YDefault: Int = 0
     val vMaxDefault: Float = 0.3F
-    val RDefault: Float = 0.10991F
-    val LDefault: Float = 0.47917F
-    val KpDefault: Float = 4.0F
-    val KiDefault: Float = 0.01F
-    val KdDefault: Float = 0.01F
+    val unsafeDistance: Int = 45;
+    val avoidObstacleDistance: Int = 75;
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,16 +55,6 @@ class BlePeripheralFragment : Fragment() {
         val resetButton = rootView.findViewById<Button>(R.id.buttonReset)
         resetButton.setOnClickListener {
             resetDefaults()
-        }
-
-        val physButton = rootView.findViewById<Button>(R.id.buttonSetPhys)
-        physButton.setOnClickListener {
-            sendPhysics()
-        }
-
-        val pidButton = rootView.findViewById<Button>(R.id.buttonSetPID)
-        pidButton.setOnClickListener {
-            sendPID()
         }
 
         val runButton = rootView.findViewById<Button>(R.id.buttonRun)
@@ -106,11 +93,8 @@ class BlePeripheralFragment : Fragment() {
         rootView.findViewById<EditText>(R.id.editXValue).setText(XDefault.toString())
         rootView.findViewById<EditText>(R.id.editYValue).setText(YDefault.toString())
         rootView.findViewById<EditText>(R.id.editVelocityValue).setText(vMaxDefault.toString())
-        rootView.findViewById<EditText>(R.id.editRValue).setText(RDefault.toString())
-        rootView.findViewById<EditText>(R.id.editLValue).setText(LDefault.toString())
-        rootView.findViewById<EditText>(R.id.editKpValue).setText(KpDefault.toString())
-        rootView.findViewById<EditText>(R.id.editKiValue).setText(KiDefault.toString())
-        rootView.findViewById<EditText>(R.id.editKdValue).setText(KdDefault.toString())
+        rootView.findViewById<CheckBox>(R.id.resetPosition).isChecked = true;
+        rootView.findViewById<CheckBox>(R.id.enableAvoidObstacle).isChecked = true;
     }
 
     private fun writeToUART(buffer: ByteBuffer, writeCRC: Boolean = true) {
@@ -136,12 +120,13 @@ class BlePeripheralFragment : Fragment() {
     }
 
     private fun sendGoal() {
-        val packetSize = 2 + 3*2 + 4 + 1
+        val packetSize = 2 + 4*2 + 4 + 1
         val goToGoalBuffer: ByteBuffer = ByteBuffer.allocate(packetSize).order(ByteOrder.LITTLE_ENDIAN)
 
         val x = rootView.findViewById<EditText>(R.id.editXValue).text.toString().toShort()
         val y = rootView.findViewById<EditText>(R.id.editYValue).text.toString().toShort()
         val resetPosition = rootView.findViewById<CheckBox>(R.id.resetPosition).isChecked
+        val avoidObstacles = rootView.findViewById<CheckBox>(R.id.enableAvoidObstacle).isChecked
         val velocity = rootView.findViewById<EditText>(R.id.editVelocityValue).text.toString().toFloat()
 
         goToGoalBuffer.put(0x21)
@@ -149,41 +134,10 @@ class BlePeripheralFragment : Fragment() {
         goToGoalBuffer.putShort(x)
         goToGoalBuffer.putShort(y)
         goToGoalBuffer.putShort(if (resetPosition) 1 else 0)
+        goToGoalBuffer.putShort(if (avoidObstacles) 1 else 0)
         goToGoalBuffer.putFloat(velocity)
 
         writeToUART(goToGoalBuffer)
-    }
-
-    private fun sendPhysics() {
-        val packetSize = 2 + 2*4 + 1
-        val physicsBuffer: ByteBuffer = ByteBuffer.allocate(packetSize).order(ByteOrder.LITTLE_ENDIAN)
-
-        val r = rootView.findViewById<EditText>(R.id.editRValue).text.toString().toFloat()
-        val l = rootView.findViewById<EditText>(R.id.editLValue).text.toString().toFloat()
-
-        physicsBuffer.put(0x21)
-        physicsBuffer.put(0x50)
-        physicsBuffer.putFloat(r)
-        physicsBuffer.putFloat(l)
-
-        writeToUART(physicsBuffer)
-    }
-
-    private fun sendPID () {
-        val packetSize = 2 + 3*4 + 1
-        val eidBuffer: ByteBuffer = ByteBuffer.allocate(packetSize).order(ByteOrder.LITTLE_ENDIAN)
-
-        val Kp = rootView.findViewById<EditText>(R.id.editKpValue).text.toString().toFloat()
-        val Ki = rootView.findViewById<EditText>(R.id.editKiValue).text.toString().toFloat()
-        val Kd = rootView.findViewById<EditText>(R.id.editKdValue).text.toString().toFloat()
-
-        eidBuffer.put(0x21)
-        eidBuffer.put(0x45)
-        eidBuffer.putFloat(Kp)
-        eidBuffer.putFloat(Ki)
-        eidBuffer.putFloat(Kd)
-
-        writeToUART(eidBuffer)
     }
 
     private val myGattCallback = MyGattCallback();
